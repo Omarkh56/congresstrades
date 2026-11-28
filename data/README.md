@@ -1,0 +1,29 @@
+# Data
+
+Nothing in `data/raw/` or `data/processed/` is committed to git. Everything here can be rebuilt from public sources by running the scripts in `src/`.
+
+## How to regenerate
+
+From the project root, with the virtual environment active and `.env` filled in (see `.env.example`):
+
+```bash
+python -m src.smoke_test
+```
+
+The scripts cache what they download: a file that already exists in `data/raw/` is skipped, so rerunning is safe and does not hit the source again. To force a fresh download, delete the file first.
+
+## What lives where
+
+| Path | Contents | Source |
+|---|---|---|
+| `data/raw/house/<YEAR>FD.zip` | House Clerk yearly financial-disclosure index | https://disclosures-clerk.house.gov/public_disc/financial-pdfs/ |
+| `data/raw/house/<YEAR>FD/` | Unzipped index (`<YEAR>FD.xml`, `<YEAR>FD.txt`) | from the zip above |
+| `data/raw/house/ptr-pdfs/<YEAR>/<DocID>.pdf` | Individual Periodic Transaction Report PDFs | https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/ |
+| `data/processed/logs/*.csv` | Log of every skipped or failed item, with the reason | generated |
+
+## Download rules
+
+- Official sources only, at most 1 request per second.
+- Requests send a descriptive User-Agent with a contact email (`CONTACT_EMAIL` in `.env`).
+- Failed requests are retried with backoff. Access controls (403s, captchas, bot checks) are never worked around: the item is logged as failed and skipped.
+- The Senate eFD site is never accessed programmatically.

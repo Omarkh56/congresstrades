@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Virtual environment
+.venv/
+venv/
+
+# Data (regenerate with the scripts in src/, see data/README.md)
+data/raw/
+data/processed/
+
+# Python / Jupyter caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
