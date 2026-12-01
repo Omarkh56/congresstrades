@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import zipfile
 import xml.etree.ElementTree as ET
+from collections.abc import Iterable
 from pathlib import Path
 
 import pandas as pd
@@ -69,6 +70,26 @@ def find_index_xml(folder: Path) -> Path:
     if len(xml_files) != 1:
         raise FileNotFoundError(f"Expected one .xml file in {folder}, found {len(xml_files)}")
     return xml_files[0]
+
+
+def download_indexes(years: Iterable[int], session: PoliteSession) -> dict[int, Path]:
+    """Download and unzip each year's index. Returns {year: xml_path} for the years that worked.
+
+    A year that fails to download or unzip is logged and skipped; the rest carry on.
+    Cached zips are not downloaded again, so the current (partial) year stays frozen
+    at its first download: delete its zip to refresh it.
+    """
+    xml_paths: dict[int, Path] = {}
+    for year in years:
+        zip_path = download_index(year, session)
+        if zip_path is None:
+            continue  # download_file already logged why
+        try:
+            xml_paths[year] = find_index_xml(extract_index(zip_path))
+        except (zipfile.BadZipFile, FileNotFoundError) as exc:
+            log_issue("downloads", "unzip", relative_to_root(zip_path), "failed", str(exc))
+            print(f"  FAILED:     unzip {relative_to_root(zip_path)} ({exc})")
+    return xml_paths
 
 
 def load_index(xml_path: Path) -> pd.DataFrame:

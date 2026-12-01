@@ -32,11 +32,14 @@ Test whether US members of Congress earn abnormal returns on their disclosed sto
 - Git identity is set for this repo only. Commit only when asked.
 - `grep` in this shell is aliased to `ugrep`; patterns may behave differently.
 
-## Data facts (verified in the setup smoke test, 2024 index)
+## Data facts
 
-- House index XML: root `<FinancialDisclosure>`, one `<Member>` per filing with fields Prefix, Last, First, Suffix, FilingType, StateDst, Year, FilingDate (M/D/YYYY), DocID.
-- PTRs are `FilingType == "P"` (451 of 2,302 filings in 2024, 99 filers). Confirmed on one sample PDF only. The other 11 codes (C, X, O, A, D, W, H, T, B, G, E) are not yet verified.
-- PTR DocIDs come in two shapes: 8-digit starting with `2` (394 in 2024) and 7-digit starting with `8` (57). Unverified guess: e-filed vs scanned paper. Check before parsing.
+- House index XML: root `<FinancialDisclosure>`, one `<Member>` per filing with fields Prefix, Last, First, Suffix, FilingType, StateDst, Year, FilingDate (M/D/YYYY), DocID. Same fields in every year 2015-2026.
+- PTRs are `FilingType == "P"`. Confirmed on one sample PDF only. The other 11 codes (C, X, O, A, D, W, H, T, B, G, E) are not yet verified.
+- 2015-2026: 7,753 PTRs (`data/processed/ptr_index.csv`), DocIDs unique across years. The 2026 index was downloaded 2026-11-29 and is cached, so it's frozen at that date.
+- `Year` is NOT always the filing year: 164 PTRs (2.1%, all paper filings) were filed in a later year than the index that lists them. The PDF URL uses the index year (confirmed for a 2018 index / 2020 filing). Use `FilingDate` as the public disclosure date.
+- Three DocID shapes: 8-digit starting `2` (6,722; e-filed, has a text layer), 7-digit starting `8` (594; 2018-2026; scanned, no text layer, 2 of 2 checked) and 7-digit starting `9` (1,437; mostly 2015-2019, again in 2025-2026; NOT yet checked).
+- PDF download speed: requests take 0.06-0.36 s, so the 1 request/second limit sets the pace (about 2.2 h for all 7,753 PDFs).
 - E-filed PTR text extracts cleanly with pdfplumber, except headings in a decorative font come out garbled. Rows look like `SP Albemarle Corporation (ALB) [ST] S 12/21/2023 01/08/2024 $1,001 - $15,000`; long rows wrap onto a second line, so line-by-line parsing is not enough.
 - Name fields are messy, e.g. First = "James E Hon" for Rep. Jim Banks.
-- yfinance impersonates a Chrome browser (curl_cffi) and Yahoo is not an official source. That conflicts with the download rules, so plan to use EODHD for prices.
+- Prices: do not use yfinance. It impersonates a Chrome browser (curl_cffi) and Yahoo is not an official source, which breaks the download rules; it was removed from the project. Price data comes in Week 2, probably CRSP via the user's university WRDS access.

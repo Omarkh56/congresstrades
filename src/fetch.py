@@ -47,6 +47,8 @@ class PoliteSession:
         self.max_retries = max_retries
         self.timeout = timeout
         self._last_request_at: float | None = None
+        # Seconds each successful request took (send to last byte), for time estimates.
+        self.request_seconds: list[float] = []
 
     def _wait_for_turn(self) -> None:
         """Sleep just long enough that requests are at least min_interval seconds apart."""
@@ -68,6 +70,7 @@ class PoliteSession:
         for attempt in range(self.max_retries + 1):
             self._wait_for_turn()
             retry_after: float | None = None
+            started = time.monotonic()
             try:
                 response = self.session.get(url, timeout=self.timeout)
             except (requests.ConnectionError, requests.Timeout) as exc:
@@ -75,6 +78,7 @@ class PoliteSession:
             else:
                 if response.status_code not in RETRY_STATUS_CODES:
                     response.raise_for_status()
+                    self.request_seconds.append(time.monotonic() - started)
                     return response
                 last_error = requests.HTTPError(
                     f"HTTP {response.status_code} for {url}", response=response

@@ -1,4 +1,4 @@
-"""Smoke test: check that prices, the House index and one PTR PDF work end to end.
+"""Smoke test: check that the House index and one PTR PDF work end to end.
 
 Run from the project root:   python -m src.smoke_test
 
@@ -39,29 +39,8 @@ def section(title: str) -> None:
     print(f"\n{'=' * 72}\n{title}\n{'=' * 72}")
 
 
-def check_prices(ticker: str = "SPY", n_days: int = 5) -> bool:
-    """(a) Print the last n_days daily closes (unadjusted) from yfinance. Returns True on success."""
-    import yfinance as yf
-
-    try:
-        history = yf.Ticker(ticker).history(period="1mo", auto_adjust=False)
-    except Exception as exc:  # yfinance raises many different error types
-        log_issue(LOG_NAME, "prices", ticker, "failed", repr(exc))
-        print(f"FAILED: {exc!r}")
-        return False
-    if history.empty:
-        log_issue(LOG_NAME, "prices", ticker, "failed", "yfinance returned no rows")
-        print("FAILED: yfinance returned no rows")
-        return False
-    closes = history["Close"].tail(n_days)
-    closes.index = closes.index.date
-    print(f"{ticker} last {n_days} daily closes (USD, not adjusted for dividends):")
-    print(closes.round(2).to_string())
-    return True
-
-
 def check_house_index(year: int, session: PoliteSession) -> pd.DataFrame | None:
-    """(b) Download, unzip and inspect the yearly index. Returns example PTR rows, or None."""
+    """(a) Download, unzip and inspect the yearly index. Returns example PTR rows, or None."""
     zip_path = download_index(year, session)
     if zip_path is None:
         return None
@@ -70,7 +49,7 @@ def check_house_index(year: int, session: PoliteSession) -> pd.DataFrame | None:
 
     print(f"\nFile: {relative_to_root(xml_path)}")
     print(f"Fields in each record: {', '.join(df.columns)}")
-    print(f"\nCode-like fields (30 or fewer distinct values) and their counts:")
+    print("\nCode-like fields (30 or fewer distinct values) and their counts:")
     for column, counts in low_cardinality_columns(df).items():
         values = ", ".join(f"{value or '(empty)'}={count}" for value, count in counts.items())
         print(f"  {column}: {values}")
@@ -89,7 +68,7 @@ def check_house_index(year: int, session: PoliteSession) -> pd.DataFrame | None:
 
 
 def check_ptr_pdf(year: int, doc_id: str, session: PoliteSession) -> bool:
-    """(c) Download one PTR PDF and print the start of its text. Returns True if text was found."""
+    """(b) Download one PTR PDF and print the start of its text. Returns True if text was found."""
     print(f"URL: {ptr_pdf_url(year, doc_id)}")
     pdf_path = download_ptr_pdf(year, doc_id, session)
     if pdf_path is None:
@@ -115,21 +94,18 @@ def check_ptr_pdf(year: int, doc_id: str, session: PoliteSession) -> bool:
 
 
 def main() -> int:
-    """Run the three checks and return 0 if all passed, 1 otherwise."""
-    section("(a) Prices: yfinance")
-    prices_ok = check_prices()
-
-    section(f"(b) House Clerk {YEAR} disclosure index")
+    """Run both checks and return 0 if both passed, 1 otherwise."""
+    section(f"(a) House Clerk {YEAR} disclosure index")
     session = PoliteSession()
     examples = check_house_index(YEAR, session)
 
-    section("(c) One PTR PDF: text extraction with pdfplumber")
+    section("(b) One PTR PDF: text extraction with pdfplumber")
     pdf_ok = False
     if examples is not None:
         pdf_ok = check_ptr_pdf(YEAR, examples.iloc[0]["DocID"], session)
 
     section("Summary")
-    results = {"prices": prices_ok, "house index": examples is not None, "PTR PDF text": pdf_ok}
+    results = {"house index": examples is not None, "PTR PDF text": pdf_ok}
     for name, ok in results.items():
         print(f"  {name:<14} {'OK' if ok else 'FAILED'}")
     print(f"  logs: {relative_to_root(LOG_DIR)}/")

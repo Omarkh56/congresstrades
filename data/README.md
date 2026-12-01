@@ -7,7 +7,9 @@ Nothing in `data/raw/` or `data/processed/` is committed to git. Everything here
 From the project root, with the virtual environment active and `.env` filled in (see `.env.example`):
 
 ```bash
-python -m src.smoke_test
+python -m src.smoke_test          # one index year + one PDF, end to end
+python -m src.build_ptr_index     # 2015-2026 indexes -> ptr_index.csv
+python -m src.check_pdf_sample    # 2 sample PDFs: text layer or scan? + download estimate
 ```
 
 The scripts cache what they download: a file that already exists in `data/raw/` is skipped, so rerunning is safe and does not hit the source again. To force a fresh download, delete the file first.
@@ -18,7 +20,9 @@ The scripts cache what they download: a file that already exists in `data/raw/` 
 |---|---|---|
 | `data/raw/house/<YEAR>FD.zip` | House Clerk yearly financial-disclosure index | https://disclosures-clerk.house.gov/public_disc/financial-pdfs/ |
 | `data/raw/house/<YEAR>FD/` | Unzipped index (`<YEAR>FD.xml`, `<YEAR>FD.txt`) | from the zip above |
-| `data/raw/house/ptr-pdfs/<YEAR>/<DocID>.pdf` | Individual Periodic Transaction Report PDFs | https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/ |
+| `data/raw/house/ptr/<YEAR>/<DocID>.pdf` | Individual Periodic Transaction Report PDFs | https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/ |
+| `data/processed/ptr_index.csv` | Every PTR row from the 2015-2026 indexes, original fields plus `index_year` and `pdf_url` (all text: read with `dtype=str`) | `src/build_ptr_index.py` |
+| `data/processed/ptr_index_by_year.csv` | Per year: all filings, PTRs, distinct filers, DocIDs starting with 8 | `src/build_ptr_index.py` |
 | `data/processed/logs/*.csv` | Log of every skipped or failed item, with the reason | generated |
 
 ## Download rules
