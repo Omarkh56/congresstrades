@@ -31,6 +31,7 @@ Test whether US members of Congress earn abnormal returns on their disclosed sto
 - All HTTP downloads go through `src/fetch.py` (rate limit, User-Agent, retries, cache skip, logging). Don't call `requests` directly elsewhere.
 - Git identity is set for this repo only. Commit only when asked.
 - `grep` in this shell is aliased to `ugrep`; patterns may behave differently.
+- Dashboard: `src/dashboard_data.py` writes the summary CSVs in `reports/dashboard/` that feed the "House PTR Inventory" dashboard on claude.ai. To refresh it, rerun the script and re-upload the changed CSVs to that dashboard.
 
 ## Data facts
 
@@ -38,7 +39,7 @@ Test whether US members of Congress earn abnormal returns on their disclosed sto
 - PTRs are `FilingType == "P"`. Confirmed on one sample PDF only. The other 11 codes (C, X, O, A, D, W, H, T, B, G, E) are not yet verified.
 - 2015-2026: 7,753 PTRs (`data/processed/ptr_index.csv`), DocIDs unique across years. The 2026 index was downloaded 2026-11-29 and is cached, so it's frozen at that date.
 - `Year` is NOT always the filing year: 164 PTRs (2.1%, all paper filings) were filed in a later year than the index that lists them. The PDF URL uses the index year (confirmed for a 2018 index / 2020 filing). Use `FilingDate` as the public disclosure date.
-- Three DocID shapes: 8-digit starting `2` (6,722; e-filed, has a text layer), 7-digit starting `8` (594; 2018-2026; scanned, no text layer, 2 of 2 checked) and 7-digit starting `9` (1,437; mostly 2015-2019, again in 2025-2026; NOT yet checked).
+- Three DocID shapes: 8-digit starting `2` (5,722; looks e-filed, has a text layer, 1 of 1 checked), 7-digit starting `8` (594; 2018-2026; scanned, no text layer, 2 of 2 checked) and 7-digit starting `9` (1,437; mostly 2015-2019, again in 2025-2026; NOT yet checked).
 - PDF download speed: requests take 0.06-0.36 s, so the 1 request/second limit sets the pace (about 2.2 h for all 7,753 PDFs).
 - E-filed PTR text extracts cleanly with pdfplumber, except headings in a decorative font come out garbled. Rows look like `SP Albemarle Corporation (ALB) [ST] S 12/21/2023 01/08/2024 $1,001 - $15,000`; long rows wrap onto a second line, so line-by-line parsing is not enough.
 - Name fields are messy, e.g. First = "James E Hon" for Rep. Jim Banks.
