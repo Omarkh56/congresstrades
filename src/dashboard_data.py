@@ -24,11 +24,13 @@ from src.build_ptr_index import OUTPUT_PATH as PTR_INDEX_PATH
 from src.config import HOUSE_RAW, PROJECT_ROOT, relative_to_root
 from src.fetch import MIN_SECONDS_BETWEEN_REQUESTS
 from src.house_index import full_names
-from src.ptr_pdf import extract_pdf_text, ptr_pdf_path, text_layer_summary
+from src.ptr_pdf import extract_pdf_text, ptr_pdf_path, says_ptr, text_layer_summary
 
 DASHBOARD_DIR = PROJECT_ROOT / "reports" / "dashboard"
 # DocIDs come in three shapes, told apart by their first digit (see CLAUDE.md).
 FAMILIES = {"2": "8-digit, starts with 2", "8": "7-digit, starts with 8", "9": "7-digit, starts with 9"}
+PDF_CHECK_COLUMNS = ["doc_id", "index_year", "filer", "filing_date", "id_shape", "pages", "text_chars",
+                     "images", "largest_image_pct", "verdict", "says_ptr", "size_kb"]
 
 
 def load_ptr_index() -> pd.DataFrame:
@@ -101,17 +103,33 @@ def pdf_checks(df: pd.DataFrame) -> pd.DataFrame:
             "text_chars": summary["text_chars"], "images": summary["images"],
             "largest_image_pct": round(100 * summary["largest_image_coverage"]),
             "verdict": summary["label"],
-            "says_ptr": "yes" if "periodic transaction report" in text.lower() else "no",
+            "says_ptr": says_ptr(text),
             "size_kb": round(path.stat().st_size / 1024),
         })
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=PDF_CHECK_COLUMNS)
+
+
+def id_shape_finding(df: pd.DataFrame, pdfs: pd.DataFrame, digit: str) -> tuple[str, str, str, str]:
+    """Status row for one DocID shape, worked out from the sampled PDFs of that shape."""
+    sampled = pdfs[pdfs["id_shape"] == FAMILIES[digit]]
+    if sampled.empty:
+        return ("Finding", f"IDs starting with {digit}", "Not checked",
+                f'{(df["family"] == digit).sum():,} filings; no PDF sampled yet')
+    scans = int((sampled["verdict"] == "scanned (no text layer)").sum())
+    if scans == len(sampled):
+        claim = "are scanned paper filings"
+    elif scans == 0:
+        claim = "have a text layer"
+    else:
+        claim = "are a mix of scans and text"
+    return ("Finding", f"IDs starting with {digit} {claim}", "Partly verified",
+            f"{scans} of {len(sampled)} sampled PDFs have no text layer")
 
 
 def status(df: pd.DataFrame, pdfs: pd.DataFrame) -> pd.DataFrame:
     """Findings (verified or not) and pipeline progress, with counts computed from the data."""
     total = len(df)
-    efiled = pdfs[pdfs["id_shape"] == FAMILIES["2"]]
-    paper8 = pdfs[pdfs["id_shape"] == FAMILIES["8"]]
+    with_text = pdfs[pdfs["says_ptr"] != "unknown (scan)"]
     late = df[df["filed"].dt.year > df["index_year"].astype(int)]
     late_all_paper = late["family"].isin(["8", "9"]).all()
     zip_2026 = HOUSE_RAW / "2026FD.zip"
@@ -121,11 +139,10 @@ def status(df: pd.DataFrame, pdfs: pd.DataFrame) -> pd.DataFrame:
 
     rows = [
         ("Finding", 'FilingType "P" marks a PTR', "Partly verified",
-         f'{(efiled["says_ptr"] == "yes").sum()} of {len(efiled)} e-filed sample PDF(s) say "Periodic Transaction Report"'),
-        ("Finding", "IDs starting with 8 are scanned paper filings", "Partly verified",
-         f'{(paper8["verdict"] == "scanned (no text layer)").sum()} of {len(paper8)} sampled PDFs have no text layer'),
-        ("Finding", "IDs starting with 9", "Not checked",
-         f'{(df["family"] == "9").sum():,} filings; no PDF sampled yet'),
+         f'{(with_text["says_ptr"] == "yes").sum()} of {len(with_text)} sample PDF(s) with text say '
+         '"Periodic Transaction Report"'),
+        id_shape_finding(df, pdfs, "8"),
+        id_shape_finding(df, pdfs, "9"),
         ("Finding", "Meaning of the other 11 FilingType codes", "Not checked", "The index zip has no legend"),
         ("Finding", "The index year can differ from the filing year", "Verified",
          f"{len(late):,} filings ({len(late) / total:.1%}) were filed in a later year than their index"

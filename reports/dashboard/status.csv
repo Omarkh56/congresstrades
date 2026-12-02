@@ -1,12 +1,12 @@
 area,item,status,evidence
-Finding,"FilingType ""P"" marks a PTR",Partly verified,"1 of 1 e-filed sample PDF(s) say ""Periodic Transaction Report"""
+Finding,"FilingType ""P"" marks a PTR",Partly verified,"1 of 1 sample PDF(s) with text say ""Periodic Transaction Report"""
 Finding,IDs starting with 8 are scanned paper filings,Partly verified,2 of 2 sampled PDFs have no text layer
-Finding,IDs starting with 9,Not checked,"1,437 filings; no PDF sampled yet"
+Finding,IDs starting with 9 are scanned paper filings,Partly verified,3 of 3 sampled PDFs have no text layer
 Finding,Meaning of the other 11 FilingType codes,Not checked,The index zip has no legend
 Finding,The index year can differ from the filing year,Verified,164 filings (2.1%) were filed in a later year than their index; all have 7-digit (paper) IDs
 Finding,The 2026 index is a snapshot,Note,"Downloaded 2026-11-29 and cached, so later 2026 filings are missing"
 Pipeline,"Setup: project, polite downloader, smoke test",Done,commit 0b43900
 Pipeline,Part A: PTR list 2015-2026,Done,commit 9b2f577
-Pipeline,Part B: download every PTR PDF,Waiting for OK,"7,750 PDFs to download, about 2.2 h at 1 request per second"
+Pipeline,Part B: download every PTR PDF,Waiting for OK,"7,747 PDFs to download, about 2.2 h at 1 request per second"
 Pipeline,Part C: parse the PDFs into trades,Not started,
 Pipeline,"Part D: unit tests, pinned versions, README",Not started,

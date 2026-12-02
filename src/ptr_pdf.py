@@ -12,9 +12,10 @@ from pathlib import Path
 
 import pdfplumber
 
-from src.config import HOUSE_RAW
+from src.config import HOUSE_RAW, relative_to_root
 from src.fetch import PoliteSession, download_file
 from src.house_index import HOUSE_BASE_URL
+from src.logs import log_issue
 
 _SAFE_DOC_ID = re.compile(r"^[A-Za-z0-9]+$")
 
@@ -56,6 +57,31 @@ def extract_pdf_text(pdf_path: Path) -> tuple[str, int]:
     with pdfplumber.open(pdf_path) as pdf:
         pages = [page.extract_text() or "" for page in pdf.pages]
     return "\n".join(pages), len(pages)
+
+
+def says_ptr(pdf_text: str) -> str:
+    """Does the PDF's text mention "Periodic Transaction Report"?
+
+    Returns "yes" or "no", or "unknown (scan)" when there is no text to search:
+    a scanned page has no text, which says nothing about what form it is.
+    """
+    if not pdf_text.strip():
+        return "unknown (scan)"
+    return "yes" if "periodic transaction report" in pdf_text.lower() else "no"
+
+
+def render_page(pdf_path: Path, out_path: Path, page_number: int = 1, resolution: int = 100) -> Path:
+    """Save one page of a PDF as a PNG image (page_number starts at 1) and return its path.
+
+    Skipped, and logged, if the image already exists, so reruns are cheap.
+    """
+    if out_path.exists():
+        log_issue("pdf_renders", "render", relative_to_root(out_path), "skipped", "already rendered")
+        return out_path
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with pdfplumber.open(pdf_path) as pdf:
+        pdf.pages[page_number - 1].to_image(resolution=resolution).save(out_path)
+    return out_path
 
 
 def text_layer_summary(pdf_path: Path) -> dict[str, object]:

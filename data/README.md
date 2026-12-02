@@ -9,7 +9,7 @@ From the project root, with the virtual environment active and `.env` filled in 
 ```bash
 python -m src.smoke_test          # one index year + one PDF, end to end
 python -m src.build_ptr_index     # 2015-2026 indexes -> ptr_index.csv
-python -m src.check_pdf_sample    # 2 sample PDFs: text layer or scan? + download estimate
+python -m src.check_pdf_sample    # sample PDFs by DocID prefix (--prefix 8 or 9): text layer or scan? + download estimate
 python -m src.dashboard_data      # summary CSVs for the dashboard -> reports/dashboard/
 ```
 

@@ -1,4 +1,7 @@
 doc_id,index_year,filer,filing_date,id_shape,pages,text_chars,images,largest_image_pct,verdict,says_ptr,size_kb
-8216835,2018,Gus M. Bilirakis (FL12),2020-01-02,"7-digit, starts with 8",4,0,4,100,scanned (no text layer),no,147
+9107430,2015,Rodney P. Frelinghuysen (NJ11),2015-08-10,"7-digit, starts with 9",1,0,1,100,scanned (no text layer),unknown (scan),32
+8216835,2018,Gus M. Bilirakis (FL12),2020-01-02,"7-digit, starts with 8",4,0,4,100,scanned (no text layer),unknown (scan),147
+9114279,2018,F. James Sensenbrenner Jr. (WI05),2019-01-07,"7-digit, starts with 9",1,0,1,100,scanned (no text layer),unknown (scan),33
 20024277,2024,Richard W. Allen (GA12),2024-01-11,"8-digit, starts with 2",2,1403,1,1,text layer,yes,67
-8221321,2026,"Charles J. ""Chuck"" Fleischmann (TN03)",2026-02-09,"7-digit, starts with 8",2,0,2,100,scanned (no text layer),no,45
+8221321,2026,"Charles J. ""Chuck"" Fleischmann (TN03)",2026-02-09,"7-digit, starts with 8",2,0,2,100,scanned (no text layer),unknown (scan),45
+9116311,2026,Harold Dallas Rogers (KY05),2026-08-20,"7-digit, starts with 9",1,0,1,100,scanned (no text layer),unknown (scan),24

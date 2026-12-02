@@ -1,48 +1,78 @@
 """Check whether a small, reproducible sample of PTR PDFs has a text layer,
 then estimate how long downloading every PTR would take.
 
-Run from the project root:   python -m src.check_pdf_sample
+Run from the project root:
+    python -m src.check_pdf_sample                                   # DocIDs starting with 8
+    python -m src.check_pdf_sample --prefix 9 --years 2015 2018 2026
 Needs data/processed/ptr_index.csv (python -m src.build_ptr_index).
 
-Picks one PTR whose DocID starts with PREFIX from the earliest and from the
-latest year that have any (random within the year, fixed seed), downloads both
-(cached), and compares them with the e-filed PTR from the smoke test.
+Picks one PTR per year whose DocID starts with --prefix (random within the
+year, fixed seed). By default the years are the earliest and the latest that
+have that prefix. Downloads them (cached), compares them with the e-filed PTR
+from the smoke test, and saves page 1 of every scan as a PNG in
+data/processed/pdf_renders/ so it can be looked at.
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from statistics import mean
 
 import pandas as pd
 
 from src.build_ptr_index import OUTPUT_PATH as PTR_INDEX_PATH
+from src.config import DATA_PROCESSED, relative_to_root
 from src.fetch import MIN_SECONDS_BETWEEN_REQUESTS, PoliteSession
-from src.ptr_pdf import download_ptr_pdf, extract_pdf_text, ptr_pdf_path, text_layer_summary
+from src.logs import log_issue
+from src.ptr_pdf import (
+    download_ptr_pdf,
+    extract_pdf_text,
+    ptr_pdf_path,
+    render_page,
+    says_ptr,
+    text_layer_summary,
+)
 
 SEED = 42
 PREFIX = "8"
 REFERENCE_DOC = ("2024", "20024277")  # e-filed PTR from the smoke test, for comparison
 N_TEXT_LINES = 8
+RENDER_DIR = DATA_PROCESSED / "pdf_renders"
 
 
-def pick_sample(ptr_index: pd.DataFrame, prefix: str = PREFIX, seed: int = SEED) -> pd.DataFrame:
-    """One random PTR (fixed seed) with this DocID prefix from the earliest and the latest year that have any."""
+def pick_sample(ptr_index: pd.DataFrame, prefix: str = PREFIX, seed: int = SEED,
+                years: list[int] | None = None) -> pd.DataFrame:
+    """One random PTR (fixed seed) with this DocID prefix from each year.
+
+    years defaults to the earliest and the latest year that have the prefix.
+    A requested year with no such PTR is printed, logged and skipped.
+    """
     candidates = ptr_index[ptr_index["DocID"].str.startswith(prefix)]
-    years = sorted(candidates["index_year"].unique(), key=int)
-    chosen_years = [years[0], years[-1]] if len(years) > 1 else years
-    picks = [candidates[candidates["index_year"] == year].sample(n=1, random_state=seed)
-             for year in chosen_years]
-    return pd.concat(picks)
+    available = sorted(candidates["index_year"].unique(), key=int)
+    if years is None:
+        chosen = [available[0], available[-1]] if len(available) > 1 else available
+    else:
+        chosen = [str(year) for year in years]
+    picks = []
+    for year in chosen:
+        pool = candidates[candidates["index_year"] == year]
+        if pool.empty:
+            print(f"No PTRs with a DocID starting {prefix!r} in {year}; skipped")
+            log_issue("pdf_sample", "pick_sample", f"prefix {prefix} / {year}", "skipped",
+                      "no PTRs with that DocID prefix in that index year")
+            continue
+        picks.append(pool.sample(n=1, random_state=seed))
+    return pd.concat(picks) if picks else candidates.head(0)
 
 
 def describe_pdf(year: str, doc_id: str) -> dict[str, object]:
-    """Text-layer summary, file size and the first lines of text for one cached PDF."""
+    """Text-layer summary, PTR-title check, file size and the first lines of text for one cached PDF."""
     path = ptr_pdf_path(int(year), doc_id)
     summary = text_layer_summary(path)
     text, _ = extract_pdf_text(path)
     first_lines = [line for line in text.splitlines() if line.strip()][:N_TEXT_LINES]
-    return {"index_year": year, "DocID": doc_id, **summary,
+    return {"index_year": year, "DocID": doc_id, **summary, "says_ptr": says_ptr(text),
             "size_kb": round(path.stat().st_size / 1024), "first_lines": first_lines}
 
 
@@ -91,13 +121,20 @@ def estimate_download(ptr_index: pd.DataFrame, request_seconds: list[float]) -> 
     print(f"Estimated disk space for the rest: {total_mb:,.0f} MB")
 
 
-def main() -> int:
-    """Download the sample, describe each PDF next to the reference, then estimate the full download."""
+def main(argv: list[str] | None = None) -> int:
+    """Download the sample, describe each PDF next to the reference, render scans, then estimate the full download."""
+    parser = argparse.ArgumentParser(description="Check a reproducible sample of PTR PDFs for a text layer.")
+    parser.add_argument("--prefix", default=PREFIX, help=f"DocID prefix to sample (default {PREFIX!r})")
+    parser.add_argument("--years", type=int, nargs="+",
+                        help="index years to take one PDF from each (default: earliest and latest with the prefix)")
+    args = parser.parse_args(argv)
+
     ptr_index = pd.read_csv(PTR_INDEX_PATH, dtype=str)
-    sample = pick_sample(ptr_index)
+    sample = pick_sample(ptr_index, prefix=args.prefix, years=args.years)
     session = PoliteSession()
 
-    print(f"Sample: DocIDs starting with {PREFIX!r}, earliest and latest year, seed {SEED}")
+    years_text = ", ".join(sample["index_year"]) or "none"
+    print(f"Sample: DocIDs starting with {args.prefix!r}, years {years_text}, seed {SEED}")
     results = []
     for row in sample.itertuples(index=False):
         print(f"\n{row.index_year} {row.DocID}: {row.First} {row.Last} ({row.StateDst}), filed {row.FilingDate}")
@@ -111,8 +148,13 @@ def main() -> int:
         print(f"\n--- {result['index_year']}/{result['DocID']}{tag} ---")
         print(f"pages {result['pages']} | text chars {result['text_chars']:,} | images {result['images']} | "
               f"largest image covers {result['largest_image_coverage']:.0%} of its page | "
-              f"{result['size_kb']:,} KB | verdict: {result['label']}")
+              f"{result['size_kb']:,} KB | verdict: {result['label']} | "
+              f"says Periodic Transaction Report: {result['says_ptr']}")
         print("first lines of text:", *(result["first_lines"] or ["(none)"]), sep="\n  ")
+        if str(result["label"]).startswith("scan"):
+            png = render_page(ptr_pdf_path(int(result["index_year"]), str(result["DocID"])),
+                              RENDER_DIR / f"{result['index_year']}_{result['DocID']}_page1.png")
+            print(f"page 1 rendered: {relative_to_root(png)}")
 
     estimate_download(ptr_index, session.request_seconds)
     return 0 if len(results) == len(sample) + 1 else 1
