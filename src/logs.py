@@ -19,8 +19,9 @@ LOG_COLUMNS: list[str] = ["timestamp_utc", "step", "item", "status", "reason"]
 def log_issue(log_name: str, step: str, item: str, status: str, reason: str) -> Path:
     """Append one row to data/processed/logs/<log_name>.csv and return the file path.
 
-    status should be "skipped" (deliberately not done, e.g. already cached) or
-    "failed" (tried and did not work).
+    status should be "skipped" (deliberately not done, e.g. already cached),
+    "failed" (tried and did not work) or "retried" (one attempt failed and the
+    request is being tried again).
     """
     config.LOG_DIR.mkdir(parents=True, exist_ok=True)
     path = config.LOG_DIR / f"{log_name}.csv"

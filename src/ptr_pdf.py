@@ -42,10 +42,10 @@ def ptr_pdf_path(year: int, doc_id: str) -> Path:
     return HOUSE_RAW / "ptr" / str(year) / f"{_check_doc_id(doc_id)}.pdf"
 
 
-def download_ptr_pdf(year: int, doc_id: str, session: PoliteSession) -> Path | None:
+def download_ptr_pdf(year: int, doc_id: str, session: PoliteSession, quiet: bool = False) -> Path | None:
     """Download one PTR PDF (skipped if cached). Returns the path, or None on failure."""
     return download_file(ptr_pdf_url(year, doc_id), ptr_pdf_path(year, doc_id), session,
-                         expected_start=b"%PDF")
+                         expected_start=b"%PDF", quiet=quiet)
 
 
 def extract_pdf_text(pdf_path: Path) -> tuple[str, int]:

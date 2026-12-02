@@ -49,6 +49,8 @@ class PoliteSession:
         self._last_request_at: float | None = None
         # Seconds each successful request took (send to last byte), for time estimates.
         self.request_seconds: list[float] = []
+        # How many times a request was retried (each retry is also logged).
+        self.retries = 0
 
     def _wait_for_turn(self) -> None:
         """Sleep just long enough that requests are at least min_interval seconds apart."""
@@ -85,7 +87,12 @@ class PoliteSession:
                 )
                 retry_after = _parse_retry_after(response)
             if attempt < self.max_retries:
-                time.sleep(retry_after if retry_after is not None else 2 ** (attempt + 1))
+                delay = retry_after if retry_after is not None else 2 ** (attempt + 1)
+                self.retries += 1
+                log_issue("downloads", "request", url, "retried",
+                          f"attempt {attempt + 1} of {self.max_retries + 1} failed ({last_error}); "
+                          f"waiting {delay:.0f} s")
+                time.sleep(delay)
         assert last_error is not None
         raise last_error
 
@@ -104,8 +111,12 @@ def download_file(
     session: PoliteSession,
     expected_start: bytes | None = None,
     log_name: str = "downloads",
+    quiet: bool = False,
 ) -> Path | None:
     """Download url to dest, unless dest already exists. Return the path, or None on failure.
+
+    quiet=True stops the one-line "downloaded"/"cached" message per file (for big
+    batches that print their own progress). Failures are always printed and logged.
 
     expected_start is how a valid file must begin (b"PK" for a zip, b"%PDF" for
     a PDF). If the server sends something else, such as an HTML error page or a
@@ -116,7 +127,8 @@ def download_file(
     """
     if dest.exists() and dest.stat().st_size > 0:
         log_issue(log_name, "download", url, "skipped", f"already cached at {relative_to_root(dest)}")
-        print(f"  cached:     {relative_to_root(dest)}")
+        if not quiet:
+            print(f"  cached:     {relative_to_root(dest)}")
         return dest
 
     try:
@@ -141,5 +153,6 @@ def download_file(
     partial = dest.with_name(dest.name + ".part")
     partial.write_bytes(content)
     partial.replace(dest)
-    print(f"  downloaded: {relative_to_root(dest)} ({len(content) / 1024:,.0f} KB)")
+    if not quiet:
+        print(f"  downloaded: {relative_to_root(dest)} ({len(content) / 1024:,.0f} KB)")
     return dest

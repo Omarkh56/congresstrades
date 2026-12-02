@@ -10,6 +10,7 @@ From the project root, with the virtual environment active and `.env` filled in 
 python -m src.smoke_test          # one index year + one PDF, end to end
 python -m src.build_ptr_index     # 2015-2026 indexes -> ptr_index.csv
 python -m src.check_pdf_sample    # sample PDFs by DocID prefix (--prefix 8 or 9): text layer or scan? + download estimate
+python -m src.download_ptrs       # every PTR PDF (~2 h at 1 request/s; resumable, --limit N for a trial)
 python -m src.dashboard_data      # summary CSVs for the dashboard -> reports/dashboard/
 ```
 
@@ -24,7 +25,8 @@ The scripts cache what they download: a file that already exists in `data/raw/` 
 | `data/raw/house/ptr/<YEAR>/<DocID>.pdf` | Individual Periodic Transaction Report PDFs | https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/ |
 | `data/processed/ptr_index.csv` | Every PTR row from the 2015-2026 indexes, original fields plus `index_year` and `pdf_url` (all text: read with `dtype=str`) | `src/build_ptr_index.py` |
 | `data/processed/ptr_index_by_year.csv` | Per year: all filings, PTRs, distinct filers, DocIDs starting with 8 | `src/build_ptr_index.py` |
-| `data/processed/logs/*.csv` | Log of every skipped or failed item, with the reason | generated |
+| `data/processed/ptr_download_by_year.csv` | Per year: PTRs, already on disk / downloaded / failed / not attempted, PDFs on disk and MB | `src/download_ptrs.py` |
+| `data/processed/logs/*.csv` | Log of every skipped, failed or retried item, with the reason | generated |
 
 ## Download rules
 
