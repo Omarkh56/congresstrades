@@ -1,0 +1,425 @@
+filer,state_district,ptrs,parsed,no_text,no_trades,failed,trades,share_no_text
+Harold Dallas Rogers,KY05,141,0,141,0,0,0,1.0
+Michael T. McCaul,TX10,140,0,140,0,0,0,1.0
+Rohit Khanna,CA17,121,0,121,0,0,0,1.0
+John K. Delaney,MD06,100,0,100,0,0,0,1.0
+James B. Renacci,OH16,96,0,96,0,0,0,1.0
+Kurt Schrader,OR05,96,0,96,0,0,0,1.0
+"Charles J. ""Chuck"" Fleischmann",TN03,89,0,89,0,0,0,1.0
+David P. Roe,TN01,72,0,72,0,0,0,1.0
+John B. Larson,CT01,68,1,67,0,0,34,0.985
+Diane Black,TN06,65,0,65,0,0,0,1.0
+Doug Lamborn,CO05,64,0,64,0,0,0,1.0
+Kenny Marchant,TX24,60,0,60,0,0,0,1.0
+Fred Upton,MI06,58,0,58,0,0,0,1.0
+Rodney P. Frelinghuysen,NJ11,58,0,58,0,0,0,1.0
+Jared Polis,CO02,56,0,56,0,0,0,1.0
+Ann Wagner,MO02,60,5,55,0,0,11,0.917
+Mike Kelly,PA03,51,0,51,0,0,0,1.0
+Francis Rooney,FL19,48,0,48,0,0,0,1.0
+Peter Welch,VT00,70,32,38,0,0,117,0.543
+Diana Harshbarger,TN01,38,1,37,0,0,1,0.974
+Mike Kelly,PA16,62,34,28,0,0,78,0.452
+Joseph P. Kennedy III,MA04,27,0,27,0,0,0,1.0
+Billy Long,MO07,26,0,26,0,0,0,1.0
+Chris Collins,NY27,26,0,26,0,0,0,1.0
+David Kustoff,TN08,27,2,25,0,0,3,0.926
+Trey Hollingsworth,IN09,24,0,24,0,0,0,1.0
+Adam B. Schiff,CA28,22,2,20,0,0,2,0.909
+George Holding,NC02,17,0,17,0,0,0,1.0
+Curtis J. Clawson,FL19,16,0,16,0,0,0,1.0
+Gus M. Bilirakis,FL12,16,0,16,0,0,0,1.0
+Tony Wied,WI08,16,0,16,0,0,0,1.0
+Austin Scott,GA08,30,18,12,0,0,98,0.4
+James Comer,KY01,17,5,12,0,0,46,0.706
+Tom Cole,OK04,11,0,11,0,0,0,1.0
+Tom Price,GA06,11,0,11,0,0,0,1.0
+Josh Gottheimer,NJ05,114,104,10,0,0,3614,0.088
+Nicole Malliotakis,NY11,10,0,10,0,0,0,1.0
+Dina Titus,NV01,8,0,8,0,0,0,1.0
+George Holding,NC13,9,1,8,0,0,3,0.889
+Judy Chu,CA27,50,42,8,0,0,463,0.16
+Steve Stivers,OH15,8,0,8,0,0,0,1.0
+David P. Joyce,OH14,17,10,7,0,0,170,0.412
+F. James Sensenbrenner Jr.,WI05,7,0,7,0,0,0,1.0
+Scott Franklin,FL15,10,4,6,0,0,25,0.6
+Charles W. Dent,PA15,5,0,5,0,0,0,1.0
+Debbie Dingell,MI12,107,102,5,0,0,246,0.047
+Ted S. Yoho,FL03,5,0,5,0,0,0,1.0
+Alan Grayson,FL09,4,0,4,0,0,0,1.0
+Eric Swalwell,CA15,4,0,4,0,0,0,1.0
+Pete Sessions,TX32,99,95,4,0,0,355,0.04
+Adrian Smith,NE03,8,5,3,0,0,7,0.375
+Bob Goodlatte,VA06,3,0,3,0,0,0,1.0
+Brad Sherman,CA32,3,0,3,0,0,0,1.0
+Chris Van Hollen,MD08,3,0,3,0,0,0,1.0
+"Garland ""Andy"" Barr",KY06,3,0,3,0,0,0,1.0
+Jeff Duncan,SC03,4,1,3,0,0,2,0.75
+John Abney Culberson,TX07,3,0,3,0,0,0,1.0
+John J. Duncan Jr.,TN02,3,0,3,0,0,0,1.0
+Keith Alan Self,TX03,3,0,3,0,0,0,1.0
+Leonard Lance,NJ07,3,0,3,0,0,0,1.0
+Mark R Meadows,NC11,5,2,3,0,0,9,0.6
+Max Miller,OH07,40,37,3,0,0,65,0.075
+Michael Patrick Guest,MS03,23,20,3,0,0,92,0.13
+Thomas Suozzi,NY03,22,19,3,0,0,743,0.136
+Tom Malinowski,NJ07,10,7,3,0,0,395,0.3
+Vicente Gonzalez,TX34,3,0,3,0,0,0,1.0
+Ander Crenshaw,FL04,2,0,2,0,0,0,1.0
+Angela Dawn Craig,MN02,2,0,2,0,0,0,1.0
+Blaine Luetkemeyer,MO03,2,0,2,0,0,0,1.0
+Brian Babin,TX36,6,4,2,0,0,19,0.333
+Brian Higgins,NY26,4,2,2,0,0,3,0.5
+Byron Donalds,FL19,19,17,2,0,0,182,0.105
+Dan Benishek,MI01,2,0,2,0,0,0,1.0
+David W. Jolly,FL13,2,0,2,0,0,0,1.0
+Denny Heck,WA10,2,0,2,0,0,0,1.0
+Erik Paulsen,MN03,2,0,2,0,0,0,1.0
+Jackie Speier,CA14,7,5,2,0,0,9,0.286
+Jim McDermott,WA07,14,12,2,0,0,25,0.143
+Joyce Beatty,OH03,2,0,2,0,0,0,1.0
+Neal P. Dunn,FL02,5,3,2,0,0,4,0.4
+Robert James Dold,IL10,2,0,2,0,0,0,1.0
+Roger W. Marshall,KS01,16,14,2,0,0,152,0.125
+Scott R. Tipton,CO03,2,0,2,0,0,0,1.0
+Steve Chabot,OH01,3,1,2,0,0,15,0.667
+Steve Cohen,TN09,83,81,2,0,0,165,0.024
+Ada Norah Henriquez,PR00,1,0,1,0,0,0,1.0
+Alan Mark Grayson,FL11,1,0,1,0,0,0,1.0
+Albio Sires,NJ08,1,0,1,0,0,0,1.0
+Anna Paulina Luna,FL13,2,1,1,0,0,3,0.5
+Anthony E. Gonzalez,OH16,9,8,1,0,0,13,0.111
+Bill Huizenga,MI02,1,0,1,0,0,0,1.0
+Bradley S. Schneider,IL10,37,36,1,0,0,148,0.027
+Brenda Lulenar Lawrence,MI14,3,2,1,0,0,22,0.333
+Brett Guthrie,KY02,1,0,1,0,0,0,1.0
+Carlos Curbelo,FL26,46,45,1,0,0,353,0.022
+Cedric L. Richmond,LA02,1,0,1,0,0,0,1.0
+David Cheston Rouzer,NC07,9,8,1,0,0,16,0.111
+David E. Price,NC04,53,52,1,0,0,101,0.019
+Derek Kilmer,WA06,2,1,1,0,0,1,0.5
+Doris O. Matsui,CA06,5,4,1,0,0,6,0.2
+Earl Blumenauer,OR03,126,125,1,0,0,544,0.008
+Eric Burlison,MO07,1,0,1,0,0,0,1.0
+Gary Palmer,AL06,4,3,1,0,0,260,0.25
+Greg Walden,OR02,1,0,1,0,0,0,1.0
+Harley E. Rouda Jr.,CA48,5,4,1,0,0,9,0.2
+James Hagedorn,MN01,1,0,1,0,0,0,1.0
+James M. Costa,CA16,1,0,1,0,0,0,1.0
+James R. Langevin,RI02,79,78,1,0,0,443,0.013
+Jamie Raskin,MD08,4,3,1,0,0,3,0.25
+Jim Cooper,TN05,5,4,1,0,0,8,0.2
+John P. Sarbanes,MD03,1,0,1,0,0,0,1.0
+John Thomas Graves Jr.,GA14,1,0,1,0,0,0,1.0
+Kyle Mark Takai,HI01,1,0,1,0,0,0,1.0
+Laurel Mrs Lee,FL15,4,3,1,0,0,4,0.25
+Lisa McClain,MI09,10,9,1,0,0,1443,0.1
+Marc A. Veasey,TX33,3,2,1,0,0,2,0.333
+Michael F. Doyle,PA14,1,0,1,0,0,0,1.0
+Michael Fq San Nicolas,GU00,1,0,1,0,0,0,1.0
+Niki Tsongas,MA03,2,1,1,0,0,1,0.5
+Paul Mitchell III,MI10,3,2,1,0,0,4,0.333
+Peter A. DeFazio,OR04,1,0,1,0,0,0,1.0
+Ralph Lee Abraham,LA05,1,0,1,0,0,0,1.0
+Richard B. Reisdorf,MN01,1,0,1,0,0,0,1.0
+Robert Hurt,VA05,1,0,1,0,0,0,1.0
+Rodney Leland Blum,IA01,6,5,1,0,0,6,0.167
+Sam Farr,CA20,2,1,1,0,0,2,0.5
+Sharice Davids,KS03,1,0,1,0,0,0,1.0
+Thomas Earl Emmer Jr,MN06,1,0,1,0,0,0,1.0
+Thomas Massie,KY04,2,1,1,0,0,1,0.5
+Tracey Robert Mann,KS01,3,2,1,0,0,2,0.333
+Vicente Gonzalez,TX15,1,0,1,0,0,0,1.0
+Wm. Lacy Clay,MO01,1,0,1,0,0,0,1.0
+Abigail Spanberger,VA07,6,6,0,0,0,6,0.0
+Adam Kinzinger,IL16,12,12,0,0,0,48,0.0
+Adam Smith,WA09,1,1,0,0,0,18,0.0
+Al Green,TX09,1,1,0,0,0,1,0.0
+Alan S. Lowenthal,CA47,503,503,0,0,0,1519,0.0
+Andrew Garbarino,NY02,5,5,0,0,0,16,0.0
+April McClain Delaney,MD06,19,19,0,0,0,486,0.0
+Ashley Hinson Arenholz,IA01,1,1,0,0,0,14,0.0
+Aston Donald McEachin,VA04,6,6,0,0,0,6,0.0
+August Lee Pfluger II,TX11,10,10,0,0,0,38,0.0
+Barbara J Honorable Comstock,VA10,25,25,0,0,0,81,0.0
+Barbara J. Comstock,VA10,4,4,0,0,0,8,0.0
+Beto O'Rourke,TX16,1,1,0,0,0,1,0.0
+Bill Flores,TX17,59,59,0,0,0,835,0.0
+Bill Johnson,OH06,1,1,0,0,0,1,0.0
+Bill Pascrell Jr.,NJ09,2,2,0,0,0,3,0.0
+Blake Moore,UT01,8,8,0,0,0,152,0.0
+Bob Gibbs,OH07,82,82,0,0,0,157,0.0
+Brad Ashford,NE02,19,19,0,0,0,32,0.0
+Brad Knott,NC13,1,1,0,0,0,3,0.0
+Brad Sherman,CA30,4,4,0,0,0,11,0.0
+Brandon Gill,TX26,5,5,0,0,0,24,0.0
+Brandon McDonald Williams,NY22,2,2,0,0,0,3,0.0
+Brian Mast,FL18,29,29,0,0,0,96,0.0
+Brian Mast,FL21,1,1,0,0,0,3,0.0
+Bruce L. Poliquin,ME02,1,1,0,0,0,1,0.0
+Bruce Westerman,AR04,2,2,0,0,0,213,0.0
+Bryan George Steil,WI01,2,2,0,0,0,14,0.0
+C. Scott Franklin,FL18,5,5,0,0,0,104,0.0
+Candice S. Miller,MI10,1,1,0,0,0,1,0.0
+Carlos Mr Curbelo,FL26,6,6,0,0,0,52,0.0
+Carol Devine Miller,WV01,8,8,0,0,0,39,0.0
+Carol Devine Miller,WV03,8,8,0,0,0,85,0.0
+Carolyn B. Maloney,NY12,41,41,0,0,0,178,0.0
+Cathy McMorris Rodgers,WA05,1,1,0,0,0,2,0.0
+Charlie Joseph Crist,FL13,2,2,0,0,0,12,0.0
+Chellie Pingree,ME01,16,16,0,0,0,26,0.0
+Cheri Bustos,IL17,12,12,0,0,0,42,0.0
+Chip Roy,TX21,5,5,0,0,0,11,0.0
+Christian D. Menefee,TX18,2,2,0,0,0,8,0.0
+Christopher L. Jacobs,NY27,21,21,0,0,0,299,0.0
+Cindy Axne,IA03,12,12,0,0,0,218,0.0
+Cleo Fields,LA06,23,23,0,0,0,242,0.0
+Cliff Bentz,OR02,5,5,0,0,0,6,0.0
+Dan Daniel Bishop,NC08,4,4,0,0,0,13,0.0
+Dan Daniel Bishop,NC09,1,1,0,0,0,2,0.0
+Dan Newhouse,WA04,7,7,0,0,0,212,0.0
+Daniel Crenshaw,TX02,8,8,0,0,0,41,0.0
+Daniel Goldman,NY10,9,9,0,0,0,1307,0.0
+Daniel Meuser,PA09,21,21,0,0,0,84,0.0
+Daniel Webster,FL11,4,4,0,0,0,4,0.0
+Darin McKay LaHood,IL16,1,1,0,0,0,1,0.0
+Darrell E. Issa,CA48,4,4,0,0,0,22,0.0
+Dave Min,CA47,1,1,0,0,0,2,0.0
+David A. Trott,MI11,49,49,0,0,0,683,0.0
+David B. McKinley,WV01,38,38,0,0,0,457,0.0
+David J. Taylor,OH02,30,30,0,0,0,262,0.0
+David Madison Cawthorn,NC11,5,5,0,0,0,31,0.0
+David Rouzer,NC07,2,2,0,0,0,2,0.0
+David Trone,MD06,3,3,0,0,0,48,0.0
+Dean Phillips,MN03,35,35,0,0,0,997,0.0
+Debbie Dingell,MI06,18,18,0,0,0,33,0.0
+Debbie Lesko,AZ08,2,2,0,0,0,2,0.0
+Debbie Wasserman Schultz,FL23,33,33,0,0,0,105,0.0
+Debbie Wasserman Schultz,FL25,17,17,0,0,0,25,0.0
+Deborah K. Ross,NC02,4,4,0,0,0,23,0.0
+Deborah Ross,NC02,4,4,0,0,0,5,0.0
+Derek Tran,CA45,1,1,0,0,0,1,0.0
+Donald Sternoff Beyer Jr,VA08,48,48,0,0,0,777,0.0
+Donald Sternoff Honorable Beyer Jr,VA08,12,12,0,0,0,205,0.0
+Donald W. Norcross,NJ01,1,1,0,0,0,1,0.0
+Donna Shalala,FL27,4,4,0,0,0,567,0.0
+Doris O. Matsui,CA07,9,9,0,0,0,33,0.0
+Dwight Evans,PA02,6,6,0,0,0,53,0.0
+Dwight Evans,PA03,22,22,0,0,0,130,0.0
+E. Scott Rigell,VA02,19,19,0,0,0,109,0.0
+Earl Leroy Carter,GA01,26,26,0,0,0,47,0.0
+Ed Case,HI01,8,8,0,0,0,21,0.0
+Ed Perlmutter,CO07,30,30,0,0,0,91,0.0
+Ed Whitfield,KY01,20,20,0,0,0,112,0.0
+Elaine Luria,VA02,1,1,0,0,0,4,0.0
+Eleanor Holmes Norton,DC00,25,25,0,0,0,29,0.0
+Eliot L. Engel,NY16,1,1,0,0,0,1,0.0
+Elizabeth Fletcher,TX07,5,5,0,0,0,112,0.0
+Emily Randall,WA06,1,1,0,0,0,11,0.0
+Felix Barry Moore,AL02,4,4,0,0,0,8,0.0
+Frank A. LoBiondo,NJ02,14,14,0,0,0,77,0.0
+Frank Pallone Jr.,NJ06,4,4,0,0,0,12,0.0
+Garret Graves,LA06,7,7,0,0,0,13,0.0
+George Whitesides,CA27,2,2,0,0,0,35,0.0
+Gerald E. Connolly,VA11,40,40,0,0,0,68,0.0
+Gilbert Cisneros,CA31,22,22,0,0,0,1711,0.0
+Gilbert Cisneros,CA39,24,24,0,0,0,1168,0.0
+Glenn S. Grothman,WI06,2,2,0,0,0,5,0.0
+Grace Meng,NY06,3,3,0,0,0,23,0.0
+Greg Francis Murphy,NC03,3,3,0,0,0,3,0.0
+Greg Gianforte,MT00,85,85,0,0,0,1427,0.0
+Greg Landsman,OH01,9,9,0,0,0,170,0.0
+Greg Stanton,AZ04,4,4,0,0,0,191,0.0
+Greg Steube,FL17,11,11,0,0,0,18,0.0
+Guy Mr Reschenthaler,PA14,3,3,0,0,0,6,0.0
+Hakeem S. Jeffries,NY08,14,14,0,0,0,23,0.0
+Harriet Hageman,WY00,1,1,0,0,0,169,0.0
+Jacky Rosen,NV03,12,12,0,0,0,12,0.0
+Jake Auchincloss,MA04,9,9,0,0,0,10,0.0
+James A. Himes,CT04,5,5,0,0,0,7,0.0
+James D Jordan,OH04,1,1,0,0,0,1,0.0
+James E Hon Banks,IN03,11,11,0,0,0,29,0.0
+James E. Banks,IN03,7,7,0,0,0,26,0.0
+James French Hill,AR02,15,15,0,0,0,68,0.0
+James P. McGovern,MA02,1,1,0,0,0,3,0.0
+Jared Moskowitz,FL23,21,21,0,0,0,466,0.0
+Jason Chaffetz,UT03,1,1,0,0,0,2,0.0
+Jeff Fortenberry,NE01,3,3,0,0,0,3,0.0
+Jeff Jackson,NC14,1,1,0,0,0,2,0.0
+Jefferson Shreve,IN06,12,12,0,0,0,636,0.0
+Jennifer McClellan,VA04,3,3,0,0,0,3,0.0
+Jim M. Costa,CA16,1,1,0,0,0,1,0.0
+Jodey Arrington,TX19,1,1,0,0,0,1,0.0
+Joe Courtney,CT02,5,5,0,0,0,164,0.0
+John A. Boehner,OH08,7,7,0,0,0,21,0.0
+John A. Yarmuth,KY03,34,34,0,0,0,366,0.0
+John Curtis,UT03,32,32,0,0,0,335,0.0
+John Garamendi,CA03,3,3,0,0,0,9,0.0
+John J Mr McGuire III,VA05,4,4,0,0,0,11,0.0
+John J. Faso,NY19,1,1,0,0,0,1,0.0
+John James,MI10,3,3,0,0,0,274,0.0
+John McGuire,VA05,7,7,0,0,0,16,0.0
+John Rutherford,FL04,23,23,0,0,0,345,0.0
+John Rutherford,FL05,2,2,0,0,0,3,0.0
+John W. Rose,TN06,7,7,0,0,0,24,0.0
+Jonathan Jackson,IL01,38,38,0,0,0,205,0.0
+Joseph D. Morelle,NY25,3,3,0,0,0,19,0.0
+Judy Chu,CA28,2,2,0,0,0,4,0.0
+Julia Letlow,LA05,2,2,0,0,0,257,0.0
+Julie Johnson,TX32,15,15,0,0,0,588,0.0
+Justin Amash,MI03,6,6,0,0,0,19,0.0
+K. Michael Conaway,TX11,78,78,0,0,0,1330,0.0
+Katherine M. Clark,MA05,74,74,0,0,0,554,0.0
+Kathy Castor,FL14,30,30,0,0,0,80,0.0
+Kathy Manning,NC06,34,34,0,0,0,809,0.0
+Keith J. Rothfus,PA12,4,4,0,0,0,4,0.0
+Kelly Louise Morrison,MN03,28,28,0,0,0,127,0.0
+Kenneth R. Buck,CO04,6,6,0,0,0,79,0.0
+Kevin Hern,OK01,92,92,0,0,0,1074,0.0
+Kevin Yoder,KS03,7,7,0,0,0,20,0.0
+Kim Dr Schrier,WA08,4,4,0,0,0,28,0.0
+Kim Schrier,WA08,5,5,0,0,0,13,0.0
+Lamar Smith,TX21,51,51,0,0,0,500,0.0
+Lance Gooden,TX05,2,2,0,0,0,3,0.0
+Larry Bucshon,IN08,1,1,0,0,0,1,0.0
+Laura Friedman,CA30,4,4,0,0,0,6,0.0
+Laurel Lee,FL15,8,8,0,0,0,20,0.0
+Linda T. Sanchez,CA38,8,8,0,0,0,19,0.0
+Lisa Blunt Rochester,DE00,13,13,0,0,0,75,0.0
+Lloyd Doggett,TX35,82,82,0,0,0,147,0.0
+Lloyd Doggett,TX37,38,38,0,0,0,83,0.0
+Lloyd K. Smucker,PA11,6,6,0,0,0,28,0.0
+Lloyd K. Smucker,PA16,1,1,0,0,0,3,0.0
+Lois Frankel,FL21,72,72,0,0,0,867,0.0
+Lois Frankel,FL22,35,35,0,0,0,486,0.0
+Lori Trahan,MA03,3,3,0,0,0,12,0.0
+Lou Barletta,PA11,11,11,0,0,0,133,0.0
+Louise McIntosh Slaughter,NY25,13,13,0,0,0,13,0.0
+Luis V. Gutierrez,IL04,5,5,0,0,0,13,0.0
+Marcy Kaptur,OH09,1,1,0,0,0,1,0.0
+Maria Elvira Salazar,FL27,27,27,0,0,0,170,0.0
+Marie Newman,IL03,18,18,0,0,0,310,0.0
+Mario Diaz-Balart,FL25,2,2,0,0,0,4,0.0
+Marjorie Taylor Greene,GA14,40,40,0,0,0,400,0.0
+Marjorie Taylor Mrs Greene,GA14,20,20,0,0,0,160,0.0
+Mark Alford,MO04,1,1,0,0,0,9,0.0
+Mark Dr Green,TN07,69,69,0,0,0,367,0.0
+Mark Green,TN07,11,11,0,0,0,304,0.0
+Mark Pocan,WI02,1,1,0,0,0,2,0.0
+Mark Sanford,SC01,1,1,0,0,0,2,0.0
+Markwayne Mullin,OK02,1,1,0,0,0,1,0.0
+Martha Roby,AL02,1,1,0,0,0,7,0.0
+Mary Gay Scanlon,PA05,3,3,0,0,0,8,0.0
+Matt Gaetz,FL01,1,1,0,0,0,3,0.0
+Matthew Robert Van Epps,TN07,1,1,0,0,0,13,0.0
+Michael A. Collins,GA10,19,19,0,0,0,42,0.0
+Michael C. Burgess,TX26,40,40,0,0,0,129,0.0
+Michael G. Fitzpatrick,PA08,2,2,0,0,0,9,0.0
+Michael Garcia,CA25,11,11,0,0,0,48,0.0
+Michael Garcia,CA27,6,6,0,0,0,9,0.0
+Michael John Gallagher,WI08,3,3,0,0,0,38,0.0
+Michael K. Simpson,ID02,28,28,0,0,0,115,0.0
+Michael R. Turner,OH10,4,4,0,0,0,26,0.0
+Michael Rulli,OH06,6,6,0,0,0,46,0.0
+Michael Waltz,FL06,3,3,0,0,0,6,0.0
+Mick Mulvaney,SC05,8,8,0,0,0,35,0.0
+Mike Flood,NE01,1,1,0,0,0,1,0.0
+Mike Kennedy,UT03,1,1,0,0,0,1,0.0
+Mikie Sherrill,NJ11,17,17,0,0,0,300,0.0
+Mo Brooks,AL05,60,60,0,0,0,145,0.0
+Morgan McGarvey,KY03,9,9,0,0,0,26,0.0
+Nancy Pelosi,CA11,18,18,0,0,0,58,0.0
+Nancy Pelosi,CA12,47,47,0,0,0,156,0.0
+Nanette Barragan,CA44,2,2,0,0,0,5,0.0
+"Neal Patrick Dunn MD, FACS",FL02,3,3,0,0,0,10,0.0
+"Neal Patrick Dunn, MD, FACS",FL02,3,3,0,0,0,15,0.0
+"Neal Patrick MD, FACS Dunn",FL02,1,1,0,0,0,2,0.0
+"Neal Patrick MD, Facs Dunn",FL02,19,19,0,0,0,89,0.0
+Nicholas Begich III,AK00,2,2,0,0,0,2,0.0
+Nicholas V. Taylor,TX03,2,2,0,0,0,10,0.0
+Nicholas Van Taylor,TX03,15,15,0,0,0,425,0.0
+Nick J. Rahall II,WV03,1,1,0,0,0,6,0.0
+Nita M. Lowey,NY17,2,2,0,0,0,2,0.0
+Patrick Erin Murphy,FL18,1,1,0,0,0,1,0.0
+Patrick Fallon,TX04,12,12,0,0,0,321,0.0
+Patrick Ryan,NY18,1,1,0,0,0,1,0.0
+Patrick T. McHenry,NC10,1,1,0,0,0,1,0.0
+Paul D. Ryan,WI01,1,1,0,0,0,1,0.0
+Pete Sessions,TX17,40,40,0,0,0,145,0.0
+Peter Allen Stauber,MN08,1,1,0,0,0,1,0.0
+Peter J. Visclosky,IN01,4,4,0,0,0,9,0.0
+Peter Meijer,MI03,4,4,0,0,0,284,0.0
+Pramila Jayapal,WA07,1,1,0,0,0,1,0.0
+Randy Neugebauer,TX19,32,32,0,0,0,52,0.0
+Raul Ruiz,CA36,3,3,0,0,0,12,0.0
+Raúl M. Grijalva,AZ03,24,24,0,0,0,119,0.0
+Richard Dean Dr McCormick,GA06,8,8,0,0,0,127,0.0
+Richard L. Hanna,NY22,24,24,0,0,0,210,0.0
+Richard W. Allen,GA12,53,53,0,0,0,318,0.0
+Rick Larsen,WA02,16,16,0,0,0,94,0.0
+Ritchie John Torres,NY15,2,2,0,0,0,157,0.0
+Rob Bresnahan,PA08,21,21,0,0,0,654,0.0
+Rob Woodall,GA07,1,1,0,0,0,1,0.0
+Robert B. Aderholt,AL04,3,3,0,0,0,3,0.0
+"Robert C. ""Bobby"" Scott",VA03,5,5,0,0,0,29,0.0
+Robert E. Latta,OH05,24,24,0,0,0,24,0.0
+Robert For Onder,MO03,1,1,0,0,0,12,0.0
+Robert J. Wittman,VA01,59,59,0,0,0,289,0.0
+Roger Williams,TX25,4,4,0,0,0,27,0.0
+Ron Estes,KS04,6,6,0,0,0,17,0.0
+Ruben Gallego,AZ03,1,1,0,0,0,2,0.0
+Rubén Hinojosa,TX15,12,12,0,0,0,134,0.0
+Rudy C. Yakym III,IN02,7,7,0,0,0,7,0.0
+Rudy Yakym III,IN02,20,20,0,0,0,25,0.0
+Russ Fulcher,ID01,1,1,0,0,0,1,0.0
+S. Raja Krishnamoorthi,IL08,1,1,0,0,0,1,0.0
+Sam T. Liccardo,CA16,1,1,0,0,0,1,0.0
+Sara Jacobs,CA51,1,1,0,0,0,2,0.0
+Sara Jacobs,CA53,5,5,0,0,0,64,0.0
+Scott DesJarlais,TN04,1,1,0,0,0,2,0.0
+Scott H. Peters,CA50,46,46,0,0,0,299,0.0
+Scott H. Peters,CA52,77,77,0,0,0,714,0.0
+Scott Mr Franklin,FL18,2,2,0,0,0,38,0.0
+Scott Scott Franklin,FL18,12,12,0,0,0,100,0.0
+Sean Casten,IL06,3,3,0,0,0,12,0.0
+Sean Patrick Maloney,NY18,1,1,0,0,0,8,0.0
+Seth Magaziner,RI02,1,1,0,0,0,1,0.0
+Seth Moulton,MA06,12,12,0,0,0,20,0.0
+Sheri Biggs,SC03,13,13,0,0,0,266,0.0
+Shri Thanedar,MI13,5,5,0,0,0,57,0.0
+Stephanie Bice,OK05,3,3,0,0,0,4,0.0
+Stephanie Murphy,FL07,1,1,0,0,0,4,0.0
+Stephen F. Lynch,MA08,5,5,0,0,0,14,0.0
+Steve Knight,CA25,6,6,0,0,0,7,0.0
+Steve Womack,AR03,7,7,0,0,0,7,0.0
+Susan A. Davis,CA53,24,24,0,0,0,66,0.0
+Susan W. Brooks,IN05,12,12,0,0,0,27,0.0
+Susie Lee,NV03,48,48,0,0,0,1293,0.0
+Suzan K. DelBene,WA01,169,169,0,0,0,753,0.0
+TJ John (Tj) Cox,CA21,2,2,0,0,0,2,0.0
+Tammy Duckworth,IL08,5,5,0,0,0,17,0.0
+Teresa Leger Fernandez,NM03,1,1,0,0,0,1,0.0
+Terri A. Sewell,AL07,3,3,0,0,0,5,0.0
+Theodore E. Deutch,FL22,2,2,0,0,0,12,0.0
+Thomas H. Kean,NJ07,41,41,0,0,0,201,0.0
+Thomas J. Rooney,FL17,28,28,0,0,0,778,0.0
+Thomas MacArthur,NJ03,47,47,0,0,0,4197,0.0
+Thomas R. Suozzi,NY03,5,5,0,0,0,9,0.0
+Tim Burchett,TN02,1,1,0,0,0,1,0.0
+Tim Moore,NC14,21,21,0,0,0,237,0.0
+Tim Walberg,MI05,1,1,0,0,0,16,0.0
+Tom O'Halleran,AZ01,3,3,0,0,0,5,0.0
+Tom Rice,SC07,9,9,0,0,0,17,0.0
+Tom Thomas Graves Jr.,GA14,1,1,0,0,0,3,0.0
+Valerie Hoyle,OR04,3,3,0,0,0,393,0.0
+Vern Buchanan,FL16,56,56,0,0,0,186,0.0
+Victoria Spartz,IN05,21,21,0,0,0,29,0.0
+Vince Fong,CA20,1,1,0,0,0,1,0.0
+Virginia Foxx,NC05,127,127,0,0,0,986,0.0
+W. Greg Steube,FL17,3,3,0,0,0,3,0.0
+Warren Davidson,OH08,3,3,0,0,0,8,0.0
+William M. Cassidy,LA06,1,1,0,0,0,7,0.0
+William R. Keating,MA09,38,38,0,0,0,201,0.0
+William R. Timmons IV,SC04,3,3,0,0,0,20,0.0
+Zoe Lofgren,CA18,3,3,0,0,0,103,0.0
+Zoe Lofgren,CA19,41,41,0,0,0,363,0.0

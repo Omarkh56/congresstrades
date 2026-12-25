@@ -1,14 +1,17 @@
 """Summary tables for the project dashboard, written to reports/dashboard/*.csv.
 
 Run from the project root:   python -m src.dashboard_data
-Needs data/processed/ptr_index.csv (python -m src.build_ptr_index).
+Needs data/processed/ptr_index.csv (python -m src.build_ptr_index) and the
+parser's tables (python -m src.build_trades).
 
 Reads only files already on disk; it makes no downloads. The CSVs are small
 aggregates of public filings, so they are safe to commit:
   ptrs_by_year.csv    per index year: PTRs, filers, DocID families, late filings
   ptrs_by_month.csv   PTRs per calendar month of the filing date
   filers.csv          one row per filer: PTR count, first and last filing date
-  pdf_checks.csv      every PTR PDF on disk: text layer or scan
+  pdf_checks.csv      the PDFs checked by hand in Part A and B: text layer or scan
+  coverage_by_year.csv, coverage_by_filer.csv
+                      PTRs parsed, scanned and trades found, copied from build_trades
   status.csv          what is verified, what isn't, and where the pipeline stands
 """
 
@@ -21,6 +24,7 @@ import pandas as pd
 
 from src.build_ptr_index import FILER_KEY
 from src.build_ptr_index import OUTPUT_PATH as PTR_INDEX_PATH
+from src.build_trades import COVERAGE_FILER_PATH, COVERAGE_YEAR_PATH, FILINGS_PATH
 from src.config import HOUSE_RAW, PROJECT_ROOT, relative_to_root
 from src.fetch import MIN_SECONDS_BETWEEN_REQUESTS
 from src.house_index import full_names
@@ -29,6 +33,8 @@ from src.ptr_pdf import extract_pdf_text, ptr_pdf_path, says_ptr, text_layer_sum
 DASHBOARD_DIR = PROJECT_ROOT / "reports" / "dashboard"
 # DocIDs come in three shapes, told apart by their first digit (see CLAUDE.md).
 FAMILIES = {"2": "8-digit, starts with 2", "8": "7-digit, starts with 8", "9": "7-digit, starts with 9"}
+# The PDFs opened and looked at one by one. Every other PDF is covered by filings_parsed.csv.
+HAND_CHECKED = {"9107430", "8216835", "9114279", "20024277", "8221321", "9116311"}
 PDF_CHECK_COLUMNS = ["doc_id", "index_year", "filer", "filing_date", "id_shape", "pages", "text_chars",
                      "images", "largest_image_pct", "verdict", "says_ptr", "size_kb"]
 
@@ -88,9 +94,9 @@ def filers(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def pdf_checks(df: pd.DataFrame) -> pd.DataFrame:
-    """Every PTR PDF already on disk: pages, text characters, images, verdict."""
+    """The hand-checked PTR PDFs that are on disk: pages, text characters, images, verdict."""
     rows = []
-    for row in df.itertuples(index=False):
+    for row in df[df["DocID"].isin(HAND_CHECKED)].itertuples(index=False):
         path = ptr_pdf_path(int(row.index_year), row.DocID)
         if not path.exists():
             continue
@@ -109,24 +115,21 @@ def pdf_checks(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=PDF_CHECK_COLUMNS)
 
 
-def id_shape_finding(df: pd.DataFrame, pdfs: pd.DataFrame, digit: str) -> tuple[str, str, str, str]:
-    """Status row for one DocID shape, worked out from the sampled PDFs of that shape."""
-    sampled = pdfs[pdfs["id_shape"] == FAMILIES[digit]]
-    if sampled.empty:
-        return ("Finding", f"IDs starting with {digit}", "Not checked",
-                f'{(df["family"] == digit).sum():,} filings; no PDF sampled yet')
-    scans = int((sampled["verdict"] == "scanned (no text layer)").sum())
-    if scans == len(sampled):
+def id_shape_finding(filings: pd.DataFrame, digit: str) -> tuple[str, str, str, str]:
+    """Status row for one DocID shape: how many of its PDFs have no text, out of all of them."""
+    shape = filings[filings["doc_id"].str[0] == digit]
+    scans = int((shape["status"] == "no_text").sum())
+    if scans == len(shape):
         claim = "are scanned paper filings"
     elif scans == 0:
         claim = "have a text layer"
     else:
         claim = "are a mix of scans and text"
-    return ("Finding", f"IDs starting with {digit} {claim}", "Partly verified",
-            f"{scans} of {len(sampled)} sampled PDFs have no text layer")
+    return ("Finding", f"IDs starting with {digit} {claim}", "Verified",
+            f"{scans:,} of {len(shape):,} PDFs have no text layer")
 
 
-def status(df: pd.DataFrame, pdfs: pd.DataFrame) -> pd.DataFrame:
+def status(df: pd.DataFrame, pdfs: pd.DataFrame, filings: pd.DataFrame) -> pd.DataFrame:
     """Findings (verified or not) and pipeline progress, with counts computed from the data."""
     total = len(df)
     with_text = pdfs[pdfs["says_ptr"] != "unknown (scan)"]
@@ -136,13 +139,19 @@ def status(df: pd.DataFrame, pdfs: pd.DataFrame) -> pd.DataFrame:
     snapshot = datetime.fromtimestamp(zip_2026.stat().st_mtime).strftime("%Y-%m-%d") if zip_2026.exists() else "?"
     remaining = sum(not ptr_pdf_path(int(y), d).exists() for y, d in zip(df["index_year"], df["DocID"]))
     hours = remaining * MIN_SECONDS_BETWEEN_REQUESTS / 3600
+    part_b = (("Done", "commit 9a45aa4") if not remaining else
+              ("In progress", f"{remaining:,} PDFs to download, about {hours:.1f} h at 1 request per second"))
+    counts = filings["status"].value_counts()
+    unread = int(counts.get("failed", 0) + counts.get("no_trades", 0))
+    part_c = ("Done" if not unread else "Needs a look",
+              f'{filings["trades"].sum():,} trades from {counts.get("parsed", 0):,} PTRs; '
+              f'{counts.get("no_text", 0):,} scans not read; {unread:,} failed or empty')
 
     rows = [
         ("Finding", 'FilingType "P" marks a PTR', "Partly verified",
          f'{(with_text["says_ptr"] == "yes").sum()} of {len(with_text)} sample PDF(s) with text say '
          '"Periodic Transaction Report"'),
-        id_shape_finding(df, pdfs, "8"),
-        id_shape_finding(df, pdfs, "9"),
+        *(id_shape_finding(filings, digit) for digit in FAMILIES),
         ("Finding", "Meaning of the other 11 FilingType codes", "Not checked", "The index zip has no legend"),
         ("Finding", "The index year can differ from the filing year", "Verified",
          f"{len(late):,} filings ({len(late) / total:.1%}) were filed in a later year than their index"
@@ -151,24 +160,26 @@ def status(df: pd.DataFrame, pdfs: pd.DataFrame) -> pd.DataFrame:
          f"Downloaded {snapshot} and cached, so later 2026 filings are missing"),
         ("Pipeline", "Setup: project, polite downloader, smoke test", "Done", "commit 0b43900"),
         ("Pipeline", "Part A: PTR list 2015-2026", "Done", "commit 9b2f577"),
-        ("Pipeline", "Part B: download every PTR PDF", "Waiting for OK",
-         f"{remaining:,} PDFs to download, about {hours:.1f} h at 1 request per second"),
-        ("Pipeline", "Part C: parse the PDFs into trades", "Not started", ""),
+        ("Pipeline", "Part B: download every PTR PDF", *part_b),
+        ("Pipeline", "Part C: parse the PDFs into trades", *part_c),
         ("Pipeline", "Part D: unit tests, pinned versions, README", "Not started", ""),
     ]
     return pd.DataFrame(rows, columns=["area", "item", "status", "evidence"])
 
 
 def main() -> int:
-    """Build all five tables, save them, and print their sizes."""
+    """Build all seven tables, save them, and print their sizes."""
     df = load_ptr_index()
     pdfs = pdf_checks(df)
+    filings = pd.read_csv(FILINGS_PATH, dtype={"doc_id": str})
     tables = {
         "ptrs_by_year.csv": by_year(df),
         "ptrs_by_month.csv": by_month(df),
         "filers.csv": filers(df),
         "pdf_checks.csv": pdfs,
-        "status.csv": status(df, pdfs),
+        "status.csv": status(df, pdfs, filings),
+        "coverage_by_year.csv": pd.read_csv(COVERAGE_YEAR_PATH),
+        "coverage_by_filer.csv": pd.read_csv(COVERAGE_FILER_PATH),
     }
     DASHBOARD_DIR.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
